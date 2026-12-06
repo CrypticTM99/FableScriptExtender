@@ -12,3 +12,9 @@ Dev TODO
 - [ ] **Dev Environment:** Set up EgoCore's unified debug build of `Fable.exe` (way easier to trace crashes)
 - [ ] **Mod Folder Structure:** Package all custom `.def` overrides (custom puppet hero creature defs, etc) as a clean EgoCore mod folder instead of packing `.big` files.
 - [ ] **ASI / DLL Entry Point:** Hook into the ASI Loader (`dinput8.dll`) alongside FSE so C++ module loads cleanly at startup without conflicting with FSE's hooks.
+
+## Phase 2: Networking & ImGui Overlay
+- [ ] **Transport Layer:** Drop in ENet or Steamworks Networking Sockets (UDP, reliable channel for state/anim/chat).
+- [ ] **Host/Client Model:** Host runs authoritative world/AI state; peers connect via IP/port (keep a simple `.ini` config like EgoMP + a quick ImGui connect window).
+- [ ] **DX9 ImGui Hook:** Hook `EndScene`/`Present` for a lightweight debug overlay, player list, and chat box. Make sure input capture blocks `Fable.exe` WndProc so typing in chat doesn't trigger flourishes or open the Guild Seal menu.
+
